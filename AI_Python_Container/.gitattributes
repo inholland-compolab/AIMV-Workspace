@@ -1,0 +1,10 @@
+# Scripts that run on Linux (host or container) must keep LF endings,
+# even when checked out on Windows. A CRLF shebang breaks with "bad interpreter".
+* text=auto
+*.sh    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.txt   text eol=lf
+Dockerfile text eol=lf
+.env    text eol=lf
+*.ps1   text eol=crlf

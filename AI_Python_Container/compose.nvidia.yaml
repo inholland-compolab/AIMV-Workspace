@@ -1,0 +1,13 @@
+# NVIDIA GPU (Windows via WSL2, or Linux with the NVIDIA Container Toolkit).
+services:
+  student:
+    build:
+      args:
+        BASE_IMAGE: nvidia/cuda:13.2.1-cudnn-devel-ubuntu24.04
+        BACKEND: nvidia
+    image: student-nvidia
+    container_name: student-nvidia
+    ports: !override
+      - "8889:8888"
+      - "5555:5555"
+    gpus: all

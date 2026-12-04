@@ -1,0 +1,42 @@
+# Base definition = CPU-only, works everywhere.
+# GPU backends are layered on top by build_container.sh, which writes
+#   COMPOSE_FILE=compose.yaml:compose.nvidia.yaml   (or compose.amd.yaml)
+# into .env, so plain "docker compose ..." commands pick the right files.
+services:
+  student:
+    build:
+      context: .
+      args:
+        BACKEND: cpu
+    image: student-cpu
+    container_name: student-cpu
+#    shm_size: "16gb"
+    ipc: host
+    ports:
+      - "8888:8888"
+      - "5555:5555"
+    environment:
+      DISPLAY: "${DISPLAY:-:0}"
+      WAYLAND_DISPLAY: "${WAYLAND_DISPLAY:-wayland-0}"
+      XDG_RUNTIME_DIR: "/mnt/wslg/runtime-dir"
+    volumes:
+      - python-packages:/opt/venv
+      - ./workspace:/workspace
+      - ${PROJECT_DIR:-../PythonProjects}:/workspace/PythonProjects
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
+
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    # "healthy" = the Python environment is installed and the container is
+    # usable. The first start downloads several GB, hence the long start_period.
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/.container-ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 2h
+
+volumes:
+  python-packages:

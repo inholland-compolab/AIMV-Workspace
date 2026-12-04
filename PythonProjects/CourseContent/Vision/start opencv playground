@@ -1,0 +1,24 @@
+In PyCharm, open a Terminal (left bottom side)
+The terminal will probably use the cpu_env or gpu_env python interpreter, which contain version Python 3.12.
+The opencv playground package requires python 3.10. Therefore switch to the playground interpreter that is already
+installed, by running the following command in the Terminal:
+source /home/aivision/venvs/playground/bin/activate
+
+You should see (playground) on the left side. Now run the opencv playground by entering:
+opencvpg
+
+
+
+### TROUBLESHOOTING ###
+Check the error by expanding the error output information, enter in Terminal:
+export QT_DEBUG_PLUGINS=1
+Probably install all the following packages:
+
+sudo apt-get install libxcb1 libxcb-keysyms1 libxcb-util1 libxcb-render0 libxcb-xinerama0 libxcb-icccm4 libxcb-image0
+sudo apt-get install libxcb1-dev libx11-xcb-dev
+sudo apt-get install libxkbcommon-x11-0 libxkbcommon-dev
+sudo apt-get update
+sudo apt-get install libxcb-cursor0
+
+Try running again. If it works, disable the extra error output information:
+export QT_DEBUG_PLUGINS=0

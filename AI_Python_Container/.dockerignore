@@ -1,0 +1,6 @@
+# Keep the build context small: only Dockerfile, entrypoint.sh, check script and requirements/ are used.
+.git
+.env
+workspace/
+*.ps1
+*.md

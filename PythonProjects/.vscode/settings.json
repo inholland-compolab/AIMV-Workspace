@@ -1,0 +1,38 @@
+{
+    // Interpreter that actually holds tensorflow-cpu / keras for this container
+    // (`pip list | grep tensorflow` -> tensorflow_cpu 2.20.0, keras 3.15.1).
+    "python.defaultInterpreterPath": "/opt/venv/bin/python",
+
+    // tf.keras resolution: TF >= 2.16 creates `tf.keras` at runtime (lazy loader),
+    // so there is no site-packages/tensorflow/keras folder for the analyser to read.
+    // scripts/fix_tf_keras_indexing.sh re-creates it as a symlink to
+    // keras/_tf_keras/keras - exactly the tree Python loads at runtime. Re-run that
+    // script after any `pip install -U tensorflow` or image rebuild, then restart
+    // the language server.
+    "python.analysis.autoSearchPaths": true,
+
+    // Keep the 341 MB of CIFAR data out of the workspace index / file watcher so
+    // Pylance starts and re-indexes quickly. Only data lives here, no .py files.
+    "python.analysis.exclude": [
+        "datasets/**",
+        "test_env/temp/**",
+        "**/__pycache__/**",
+        "**/.venv/**",
+        "**/node_modules/**"
+    ],
+
+    // Analyse open files only (default) - keeps the noise level unchanged.
+    "python.analysis.diagnosticMode": "openFilesOnly",
+    "python.analysis.indexing": true,
+
+    "files.watcherExclude": {
+        "**/datasets/**": true,
+        "**/test_env/temp/**": true,
+        "**/*.tar.gz": true,
+        "**/__pycache__/**": true
+    },
+    "search.exclude": {
+        "**/datasets/**": true,
+        "**/*.tar.gz": true
+    }
+}

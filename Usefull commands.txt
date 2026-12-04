@@ -1,0 +1,7 @@
+# Single-line explanation: These are the most useful commands for the AI classroom workflow
+
+# Markdown preview in VS Code
+# Open any .md file → press Ctrl+Shift+V for a rendered preview
+# Press Ctrl+K then V to open preview side-by-side (raw + rendered together)
+# Renders tables, code blocks, TOC anchor links natively — no extension needed
+python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())"

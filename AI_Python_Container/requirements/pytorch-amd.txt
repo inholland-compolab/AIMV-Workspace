@@ -1,0 +1,6 @@
+# ROCm wheels exist for Linux only. They bundle the ROCm user-space libraries,
+# so only the amdgpu kernel driver (/dev/kfd) is needed on the host.
+--index-url https://download.pytorch.org/whl/rocm7.2
+
+torch
+torchvision

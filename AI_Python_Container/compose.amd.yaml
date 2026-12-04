@@ -1,0 +1,21 @@
+# AMD GPU via ROCm - native Linux only (needs /dev/kfd on the host).
+# The container runs as root, so no extra group handling is required.
+services:
+  student:
+    build:
+      args:
+        BACKEND: amd
+    image: student-amd
+    container_name: student-amd
+    ports: !override
+      - "8890:8888"
+      - "5555:5555"
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      # Only for GPUs that ROCm does not officially support, e.g. RX 6600 -> 10.3.0.
+      # Set it in .env (or your shell); when unset it is not passed at all.
+      HSA_OVERRIDE_GFX_VERSION:

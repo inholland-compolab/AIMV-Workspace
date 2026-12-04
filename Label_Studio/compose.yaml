@@ -1,0 +1,91 @@
+services:
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: label-studio
+    ports:
+      - "9089:8080"
+    volumes:
+      - ../PythonProjects/datasets/label-studio/data:/label-studio/data
+    environment:
+      - COLLECT_ANALYTICS=false
+      - LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK=false
+      - LABEL_STUDIO_USERNAME=admin@local.test
+      - LABEL_STUDIO_PASSWORD=admin1234
+      - LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true
+      - LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=/label-studio/data/files
+      - DATA_UPLOAD_MAX_NUMBER_FILES=10000
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # ml-backend-sam:
+    # build:
+      # context: https://github.com/HumanSignal/label-studio-ml-backend.git#master:label_studio_ml/examples/segment_anything_model
+    # container_name: ml-backend-sam
+    # ports:
+      # - "9091:9090" # from host pc reachable at 9091. Container -> container (e.g. ml-backend-sam -> label-studio) communication at port 9090
+    # volumes:
+      # - ../PythonProjects/datasets/label-studio/data:/label-studio/data
+    # environment:
+      # - LABEL_STUDIO_URL=http://label-studio:8080 # container -> container = internal port = 8080
+      # - LABEL_STUDIO_API_KEY=${LABEL_STUDIO_API_KEY}
+    # networks:
+      # - ai-network
+    # depends_on:
+      # - label-studio
+    # restart: unless-stopped
+
+  # ml-backend-grounding-dino:
+    # build:
+      # context: ./ml-backends/grounding_dino   # local patched copy — conda-update line removed (caused hang)
+    # container_name: ml-backend-grounding-dino
+    # ports:
+      # - "9092:9090"
+    # volumes:
+      # - ../PythonProjects/datasets/label-studio/data:/label-studio/data
+    # environment:
+      # - LABEL_STUDIO_URL=http://label-studio:8080
+      # - LABEL_STUDIO_API_KEY=${LABEL_STUDIO_API_KEY}
+    # networks:
+      # - ai-network
+    # depends_on:
+      # - label-studio
+    # restart: unless-stopped
+
+  # ml-backend-easyocr:
+    # build:
+      # context: https://github.com/HumanSignal/label-studio-ml-backend.git#master:label_studio_ml/examples/easyocr
+    # container_name: ml-backend-easyocr
+    # ports:
+      # - "9093:9090"
+    # volumes:
+      # - ../PythonProjects/datasets/label-studio/data:/label-studio/data
+    # environment:
+      # - LABEL_STUDIO_URL=http://label-studio:8080
+      # - LABEL_STUDIO_API_KEY=${LABEL_STUDIO_API_KEY}
+    # networks:
+      # - ai-network
+    # depends_on:
+      # - label-studio
+    # restart: unless-stopped
+
+  # ml-backend-tesseract:
+    # build:
+      # context: https://github.com/HumanSignal/label-studio-ml-backend.git#master:label_studio_ml/examples/tesseract
+    # container_name: ml-backend-tesseract
+    # volumes:
+      # - ../PythonProjects/datasets/label-studio/data:/label-studio/data
+    # ports:
+      # - "9094:9090"
+    # environment:
+      # - LABEL_STUDIO_URL=http://label-studio:8080
+      # - LABEL_STUDIO_API_KEY=${LABEL_STUDIO_API_KEY}
+    # networks:
+      # - ai-network
+    # depends_on:
+      # - label-studio
+    # restart: unless-stopped
+
+networks:
+  ai-network:
+    name: ai-network
